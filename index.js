@@ -113,6 +113,10 @@ const client = new Client({
     authStrategy: new LocalAuth({ dataPath: './sessao_whatsapp' }),
     authTimeoutMs: 120000,
     qrMaxRetries: 10,
+    webVersionCache: {
+        type: 'remote',
+        remotePath: 'https://raw.githubusercontent.com/wppconnect-team/wa-version/main/html/latest.html'
+    },
     puppeteer: puppeteerConfig
 });
 
