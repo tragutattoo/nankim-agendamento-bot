@@ -99,7 +99,9 @@ const puppeteerConfig = {
         '--disable-dev-shm-usage',
         '--disable-gpu',
         '--no-first-run',
-        '--no-zygote'
+        '--no-zygote',
+        '--single-process',
+        '--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36'
     ]
 };
 
@@ -109,6 +111,8 @@ if (process.env.PUPPETEER_EXECUTABLE_PATH) {
 
 const client = new Client({
     authStrategy: new LocalAuth({ dataPath: './sessao_whatsapp' }),
+    authTimeoutMs: 120000,
+    qrMaxRetries: 10,
     puppeteer: puppeteerConfig
 });
 
